@@ -1,7 +1,9 @@
 
+
 'use client'
 import EnquiryModal from "@/components/EnquiryModal"
 import { useState } from "react";
+import ReactGA from "react-ga4";
 
 export default function Introduction() {
   const [isModalOpen, setIsModalOpen] =  useState(false);
@@ -13,6 +15,18 @@ export default function Introduction() {
 </svg>
 
   )
+
+  const handleOpenModal = (title: string) => {
+    setIsModalOpen(true);
+    setTitle(title);
+    ReactGA.event({
+      category: "Conversion",
+      action: "CONTACT_FORM_SUBMIT",
+      label: title,
+      value: 1,
+    });
+  };
+
   return (
     <>
     <section className="py-12 md:py-20 bg-white">
@@ -28,7 +42,7 @@ export default function Introduction() {
                 className="w-full h-full object-cover rounded-[4px] shadow-lg hover:scale-105 transition-transform duration-300"
               />
             </div>
-            
+
             {/* Bottom Right Image - Residential Building */}
             <div className="absolute bottom-0 right-0 w-[55%] h-[50%] z-20">
               <img
@@ -44,12 +58,12 @@ export default function Introduction() {
             <h2 className="text-3xl md:text-4xl lg:text-[44px] font-extrabold mb-6 text-[#221628] font-['Urbanist']">
           Prestige Raintree Phase 2
             </h2>
-            
+
             <p className="text-[#575556] mb-4 leading-relaxed text-sm md:text-md font-['Urbanist']">
              For nearly four decades, Prestige Group has been synonymous with excellence, innovation, and trust in creating landmark developments across South India. We bring this unwavering commitment to crafting homes that redefine luxury living.
 
 Prestige Raintree Park is a new ultra-luxury, integrated residential project located in the prime micro-market of Whitefield, East Bangalore.</p>
-            
+
             <p className="text-[#575556] mb-8 leading-relaxed text-sm md:text-md font-['Urbanist']">
             Spanning an expansive 24+ acres (for the New Launch Residential Phase), this development is a fusion of residential luxury and urban convenience.
 
@@ -58,16 +72,12 @@ The residential towers are meticulously planned, designed to offer an impressive
             {/* Buttons */}
             <div className="flex gap-[11px] md:gap-4 flex-wrap mb-6 md:mb-8 w-full justify-between md:py-2 font-['Urbanist']">
               <button className="bg-primary text-md  text-white px-4 md:px-8 py-3 rounded-[4px] font-semibold transition-colors flex items-center justify-center gap-1 md:gap-2 shadow-md cursor-pointer min-w-[177px] flex-1 sm:flex-initial sm:w-auto md:min-w-[290px]"
-                onClick={()=>{setIsModalOpen(true)
-                  setTitle("Download Brochure")
-                }}>
+                onClick={()=> handleOpenModal("Download Brochure")}>
                 <img src="/download.svg" alt="Brochure Icon" className="w-3.5 h-3.5 md:w-4.5 md:h-4.5" />
                 Download Brochure
               </button>
               <button className="border text-md border-primary text-primary px-8 py-3 rounded-[4px] font-semibold transition-colors flex items-center justify-center gap-1 md:gap-2 cursor-pointer min-w-[177px] flex-1 sm:flex-initial sm:w-auto md:min-w-[290px]"
-                  onClick={()=>{setIsModalOpen(true)
-                  setTitle("Virtual Tour")
-                  }}  >
+                  onClick={()=> handleOpenModal("Virtual Tour")}  >
                 {/* <img src="/camera.svg" alt="Virtual Tour Icon" className="w-3.5 h-3.5 md:w-4.5 md:h-4.5" /> */}
                 {cameraIcon}
                 Virtual Tour
@@ -99,8 +109,7 @@ The residential towers are meticulously planned, designed to offer an impressive
       onClose={() => setIsModalOpen(false)}
       title={title}
       subtitle={title === "Download Brochure" ? "Enter your name and number to get the brochure download instantly" : "Experience a virtual tour of our premium villa plots."}
-      openedEventTitle = {title === "Download Brochure" ? "Contact_form_opend_overview_1" : "Contact_form_opend_overview_2"}
-      submitEventTitle = {title === "Download Brochure" ? "Contact_form_submit_overview_1" : "Contact_form_submit_overview_2"}
+      submitEventTitle="CONTACT_FORM_SUBMIT"
     />
     </>
   )

@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from "react"
 import Link from "next/link"
 import EnquiryModal from "./EnquiryModal"
+import ReactGA from "react-ga4"
 
 export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
@@ -36,8 +37,16 @@ export default function Navigation() {
     { href: "#master-plan", label: "Master Plan" },
     { href: "#amenities", label: "Amenities" },
     { href: "#faqs", label: "FAQs" },
-    
+
   ]
+
+  const handleLinkClick = (href: string, label: string) => {
+    ReactGA.send({
+      hitType: "pageview",
+      page: href,
+      title: label,
+    });
+  };
 
   return (
     <>
@@ -60,7 +69,7 @@ export default function Navigation() {
                 />
               </svg>
             </button>
-            
+
             {/* Logo */}
             <div>
               <img
@@ -74,26 +83,34 @@ export default function Navigation() {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex gap-8 text-[#2B2928] font-semibold font-['Urbanist']">
-            <Link href="#overview" className="hover:text-primary transition">
+            <Link href="#overview" className="hover:text-primary transition" onClick={() => handleLinkClick("#overview", "Overview")}>
               Overview
             </Link>
-            <Link href="#configuration" className="hover:text-primary transition">
+            <Link href="#configuration" className="hover:text-primary transition" onClick={() => handleLinkClick("#configuration", "Configuration")}>
               Configuration
             </Link>
-            <Link href="#location" className="hover:text-primary transition">
+            <Link href="#location" className="hover:text-primary transition" onClick={() => handleLinkClick("#location", "Location")}>
               Location
             </Link>
-            <Link href="#gallery" className="hover:text-primary transition">
+            <Link href="#gallery" className="hover:text-primary transition" onClick={() => handleLinkClick("#gallery", "Gallery")}>
               Gallery
             </Link>
-            <Link href="#master-plan" className="hover:text-primary transition">
+            <Link href="#master-plan" className="hover:text-primary transition" onClick={() => handleLinkClick("#master-plan", "Master Plan")}>
               Master Plan
             </Link>
           </div>
 
           {/* CTA Button */}
           <button className="bg-primary text-white px-4 sm:px-6 py-2 rounded-[4px] hover:bg-primary-light transition font-semibold font-['Urbanist'] text-sm sm:text-base cursor-pointer"
-            onClick={() => setIsModalOpen(true)}
+            onClick={() => {
+              setIsModalOpen(true);
+              ReactGA.event({
+                category: "Conversion",
+                action: "CONTACT_FORM_SUBMIT",
+                label: "Enquire Now",
+                value: 1,
+              });
+            }}
           >
             Enquire Now
           </button>
@@ -111,8 +128,10 @@ export default function Navigation() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  onClick={() => {setIsOpen(false)
-                  setLastClickedIndex(index)
+                  onClick={() => {
+                    setIsOpen(false);
+                    setLastClickedIndex(index);
+                    handleLinkClick(item.href, item.label);
                   }}
                   className={`text-[#2B2928] font-[urbanist] text-[16px] font-medium py-3 px-2 hover:bg-[#F9F4ED] hover:text-primary transition-colors ${
                     index === lastClickedIndex ? 'bg-[#F9F4ED]' : ''
@@ -131,8 +150,7 @@ export default function Navigation() {
       onClose={() => setIsModalOpen(false)}
       title="Enquire Now"
       subtitle="Fill out the form below and our team will get back to you shortly."
-      openedEventTitle="Contact_form_opened_navbar"
-      submitEventTitle="Contact_form_submit_navbar"
+      submitEventTitle="CONTACT_FORM_SUBMIT"
     />
     </>
   )

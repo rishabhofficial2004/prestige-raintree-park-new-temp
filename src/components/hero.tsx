@@ -1,6 +1,7 @@
 "use client";
 import EnquiryModal from "@/components/EnquiryModal";
 import { useState } from "react";
+import ReactGA from "react-ga4";
 export default function Hero() {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -63,7 +64,15 @@ export default function Hero() {
           {/* CTA Button */}
           <button
             className="bg-white text-primary text-base md:text-lg px-6 md:px-8 py-3 rounded-[4px] font-['Urbanist'] font-semibold cursor-pointer mx-auto md:mx-0 block md:inline-block"
-            onClick={() => setIsModalOpen(true)}
+            onClick={() => {
+              setIsModalOpen(true);
+              ReactGA.event({
+                category: "Conversion",
+                action: "CONTACT_FORM_SUBMIT",
+                label: "Enquire Now",
+                value: 1,
+              });
+            }}
           >
             Enquire Now
           </button>
@@ -75,8 +84,7 @@ export default function Hero() {
         subtitle="Fill out the form below and our team will get back to you shortly."
         onClose={() => setIsModalOpen(false)}
         isOpen={isModalOpen}
-        openedEventTitle="Contact_form_opened_hero_banner"
-        submitEventTitle="Contact_form_submit_hero_banner"
+        submitEventTitle="CONTACT_FORM_SUBMIT"
       />
     </section>
   );

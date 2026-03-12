@@ -9,7 +9,6 @@ interface EnquiryModalProps {
   onClose: () => void;
   title?: string;
   subtitle?: string;
-  openedEventTitle?: string;
   submitEventTitle?: string;
 }
 
@@ -18,37 +17,10 @@ export default function EnquiryModal({
   onClose,
   title = "Download Brochure",
   subtitle = "Enter your name and number to download the brochure instantly",
-  openedEventTitle = "contact_form_opened",
   submitEventTitle = "contact_form_submit",
 }: EnquiryModalProps) {
-  // initialize GA (client-side only)
   const GA_MEASUREMENT_ID =
-    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "G-3J8R39GCCX";
-  useEffect(() => {
-    if (GA_MEASUREMENT_ID) {
-      ReactGA.initialize(GA_MEASUREMENT_ID);
-    }
-  }, [GA_MEASUREMENT_ID]);
-
-  // track modal open
-  useEffect(() => {
-    if (GA_MEASUREMENT_ID && isOpen) {
-      ReactGA.event({
-        category: "Engagement",
-        action: openedEventTitle,
-        label: title,
-      });
-    }
-  }, [GA_MEASUREMENT_ID, isOpen, title]);
-  useEffect(() => {
-    if (GA_MEASUREMENT_ID && isOpen) {
-      ReactGA.event({
-        category: "Engagement",
-        action: "contact_form_opened",
-        label: title,
-      });
-    }
-  }, [GA_MEASUREMENT_ID, isOpen, title]);
+    process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "G-01FEXL28CR";
 
   const [formData, setFormData] = useState({
     name: "",
@@ -123,14 +95,6 @@ export default function EnquiryModal({
         ReactGA.event({
           category: "Conversion",
           action: submitEventTitle,
-          label: title,
-          value: 1,
-        });
-      }
-      if (GA_MEASUREMENT_ID) {
-        ReactGA.event({
-          category: "Conversion",
-          action: "contact_form_submit",
           label: title,
           value: 1,
         });

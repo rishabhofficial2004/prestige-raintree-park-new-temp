@@ -2,6 +2,7 @@
 
 import { useRef, useState, useEffect } from "react"
 import EnquiryModal from "@/components/EnquiryModal"
+import ReactGA from "react-ga4"
 
 export default function PricingPlots() {
   const scrollRef = useRef<HTMLDivElement>(null)
@@ -95,8 +96,15 @@ export default function PricingPlots() {
                 </div>
 
                 <button className="w-full bg-primary text-white py-3 px-4 rounded-[4px] font-semibold text-lg font-['Urbanist'] cursor-pointer"
-                  onClick={() => {setIsModalOpen(true)
-                    setClickedIndex(index)
+                  onClick={() => {
+                    setIsModalOpen(true);
+                    setClickedIndex(index);
+                    ReactGA.event({
+                      category: "Conversion",
+                      action: "CONTACT_FORM_SUBMIT",
+                      label: "Get Pricing",
+                      value: 1,
+                    });
                   }}
                 >
                   Get Pricing
@@ -179,8 +187,7 @@ export default function PricingPlots() {
       onClose={() => setIsModalOpen(false)}
       title="Get Pricing"
       subtitle="Enter your details to receive the pricing information for your selected plot."
-      openedEventTitle={clickedIndex !== null ? `Contact_form_opened_pricing_plot_${clickedIndex + 1}` : "Contact_form_opened_pricing_plot"}
-      submitEventTitle={clickedIndex !== null ? `Contact_form_submit_pricing_plot_${clickedIndex + 1}` : "Contact_form_submit_pricing_plot"}
+      submitEventTitle="CONTACT_FORM_SUBMIT"
     />
     </>
   )

@@ -108,7 +108,6 @@ export default function Footer() {
         onClose={() => setIsModalOpen(false)}
         title="Get Callback"
         subtitle="Enter your name and number to get a callback from our sales team"
-        openedEventTitle="Contact_form_opened_footer"
         submitEventTitle="Contact_form_submit_footer"
       /> */}
     </>

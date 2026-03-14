@@ -102,15 +102,7 @@ export default function Navigation() {
 
           {/* CTA Button */}
           <button className="bg-primary text-white px-4 sm:px-6 py-2 rounded-[4px] hover:bg-primary-light transition font-semibold font-['Urbanist'] text-sm sm:text-base cursor-pointer"
-            onClick={() => {
-              setIsModalOpen(true);
-              ReactGA.event({
-                category: "Conversion",
-                action: "CONTACT_FORM_SUBMIT",
-                label: "Enquire Now",
-                value: 1,
-              });
-            }}
+            onClick={() => setIsModalOpen(true)}
           >
             Enquire Now
           </button>
@@ -150,7 +142,7 @@ export default function Navigation() {
       onClose={() => setIsModalOpen(false)}
       title="Enquire Now"
       subtitle="Fill out the form below and our team will get back to you shortly."
-      submitEventTitle="CONTACT_FORM_SUBMIT"
+      submitEventTitle="contact_form_submit"
     />
     </>
   )

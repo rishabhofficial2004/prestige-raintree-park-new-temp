@@ -8,12 +8,6 @@ export default function MasterPlan() {
   
   const handleOpenModal = () => {
     setIsModalOpen(true);
-    ReactGA.event({
-      category: "Conversion",
-      action: "CONTACT_FORM_SUBMIT",
-      label: "Download Brochure",
-      value: 1,
-    });
   };
 
   return (
@@ -80,7 +74,7 @@ export default function MasterPlan() {
         onClose={() => setIsModalOpen(false)}
         title="Download Brochure"
         subtitle="Enter your name and number to get the brochure download instantly"
-        submitEventTitle="CONTACT_FORM_SUBMIT"
+        submitEventTitle="contact_form_submit"
       />
     </>
   );

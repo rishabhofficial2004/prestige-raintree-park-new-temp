@@ -19,12 +19,6 @@ export default function Introduction() {
   const handleOpenModal = (title: string) => {
     setIsModalOpen(true);
     setTitle(title);
-    ReactGA.event({
-      category: "Conversion",
-      action: "CONTACT_FORM_SUBMIT",
-      label: title,
-      value: 1,
-    });
   };
 
   return (
@@ -109,8 +103,8 @@ The residential towers are meticulously planned, designed to offer an impressive
       onClose={() => setIsModalOpen(false)}
       title={title}
       subtitle={title === "Download Brochure" ? "Enter your name and number to get the brochure download instantly" : "Experience a virtual tour of our premium villa plots."}
-      submitEventTitle="CONTACT_FORM_SUBMIT"
-    />
+      submitEventTitle="contact_form_submit"
+    /> 
     </>
   )
 }

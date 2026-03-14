@@ -60,32 +60,23 @@ export default function Hero() {
           <p className="text-[16px] md:text-lg lg:text-lg mb-8 text-gray-200 font-['Urbanist'] font-bold drop-shadow-lg">
             Prestige Raintree Park Phase 2
           </p>
+{/* CTA Button */}
+<button
+  className="bg-white text-primary text-base md:text-lg px-6 md:px-8 py-3 rounded-[4px] font-['Urbanist'] font-semibold cursor-pointer mx-auto md:mx-0 block md:inline-block"
+  onClick={() => setIsModalOpen(true)}
+>
+  Enquire Now
+</button>
+</div>
+</div>
 
-          {/* CTA Button */}
-          <button
-            className="bg-white text-primary text-base md:text-lg px-6 md:px-8 py-3 rounded-[4px] font-['Urbanist'] font-semibold cursor-pointer mx-auto md:mx-0 block md:inline-block"
-            onClick={() => {
-              setIsModalOpen(true);
-              ReactGA.event({
-                category: "Conversion",
-                action: "CONTACT_FORM_SUBMIT",
-                label: "Enquire Now",
-                value: 1,
-              });
-            }}
-          >
-            Enquire Now
-          </button>
-        </div>
-      </div>
-
-      <EnquiryModal
-        title="Enquire Now"
-        subtitle="Fill out the form below and our team will get back to you shortly."
-        onClose={() => setIsModalOpen(false)}
-        isOpen={isModalOpen}
-        submitEventTitle="CONTACT_FORM_SUBMIT"
-      />
+<EnquiryModal
+title="Enquire Now"
+subtitle="Fill out the form below and our team will get back to you shortly."
+onClose={() => setIsModalOpen(false)}
+isOpen={isModalOpen}
+submitEventTitle="contact_form_submit"
+/>
     </section>
   );
 }

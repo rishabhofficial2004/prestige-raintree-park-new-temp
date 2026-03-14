@@ -28,7 +28,6 @@ export default function EnquiryModal({
     phone: "",
   });
 
-  
   const [loading, setLoading] = useState(false);
 
   const isFormValid = useMemo(() => {
@@ -49,6 +48,24 @@ export default function EnquiryModal({
     };
   }, []);
 
+  // Track modal open interaction
+  useEffect(() => { 
+    if (GA_MEASUREMENT_ID && isOpen) {
+      ReactGA.event("contact_form_interaction", {
+        category: "Conversion",
+        action: "contact_form_interaction",
+        label: title,
+        value: 1,
+        form_name: "contact_form",
+        project_name: "Prestige Raintree Park ",
+        lead_source: utmParams.utmSource || "direct",
+        utm_source: utmParams.utmSource,
+        utm_medium: utmParams.utmMedium,
+        utm_campaign: utmParams.utmCampaign,
+      });
+    }
+  }, [GA_MEASUREMENT_ID, isOpen, utmParams, title]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -61,7 +78,7 @@ export default function EnquiryModal({
       phoneNumber: phoneNumber.trim(),
       campaign: true,
       projectId: "",
-      projectName: "Prestige Evergreen",
+      projectName: "Prestige Raintree Park",
       currentAgent: "Rishu",
       utmDetails: {
         source: utmParams.utmSource || null,
@@ -74,29 +91,35 @@ export default function EnquiryModal({
     setLoading(true);
 
     try {
-      const response = await fetch(
-        "https://google-campaign-leads-service-dot-iqol-crm.uc.r.appspot.com/handleMultipleCampaignData",
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(payload),
-        }
-      );
+      // const response = await fetch( 
+      //   "https://google-campaign-leads-service-dot-iqol-crm.uc.r.appspot.com/handleMultipleCampaignData",
+      //   {
+      //     method: "POST",
+      //     headers: { "Content-Type": "application/json" },
+      //     body: JSON.stringify(payload),
+      //   } 
+      // );
 
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
+      // if (!response.ok) {
+      //   throw new Error(`HTTP error! status: ${response.status}`);
+      // }
 
-      const result = await response.json();
-      console.log("Success:", result);
+      // const result = await response.json();
+      // console.log("Success:", result);
 
       // GA conversion event on successful submit
       if (GA_MEASUREMENT_ID) {
-        ReactGA.event({
+        ReactGA.event("contact_form_submit", {
           category: "Conversion",
           action: submitEventTitle,
           label: title,
           value: 1,
+          form_name: "contact_form",
+          project_name: "Prestige Raintree Park ",
+          lead_source: utmParams.utmSource || "direct",
+          utm_source: utmParams.utmSource,
+          utm_medium: utmParams.utmMedium,
+          utm_campaign: utmParams.utmCampaign,
         });
       }
 

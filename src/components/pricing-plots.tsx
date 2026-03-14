@@ -99,12 +99,6 @@ export default function PricingPlots() {
                   onClick={() => {
                     setIsModalOpen(true);
                     setClickedIndex(index);
-                    ReactGA.event({
-                      category: "Conversion",
-                      action: "CONTACT_FORM_SUBMIT",
-                      label: "Get Pricing",
-                      value: 1,
-                    });
                   }}
                 >
                   Get Pricing
@@ -187,7 +181,7 @@ export default function PricingPlots() {
       onClose={() => setIsModalOpen(false)}
       title="Get Pricing"
       subtitle="Enter your details to receive the pricing information for your selected plot."
-      submitEventTitle="CONTACT_FORM_SUBMIT"
+      submitEventTitle="contact_form_submit"
     />
     </>
   )
